@@ -51,10 +51,10 @@ body {
 }
 
 .navbar-pill {
-  max-width: 1060px;
+  max-width: 1140px;
   margin: 0 auto;
-  height: 74px;
-  padding: 0 16px 0 24px;
+  height: 76px;
+  padding: 0 16px 0 20px;
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(18px);
   border: 1px solid var(--border);
@@ -68,25 +68,37 @@ body {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 6px;
   text-decoration: none;
   color: var(--jd-navy);
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
+  flex-shrink: 0;
 }
 
 .brand-logo {
-  height: 56px;
+  height: 64px;
   width: auto;
   object-fit: contain;
   display: block;
-  transform: scale(1.2);
-  transform-origin: left center;
+}
+
+.brand-text {
+  font-size: 1.22rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--jd-navy);
+  line-height: 1;
+}
+
+.brand-text span {
+  color: var(--jd-red);
 }
 
 .footer .brand-logo {
-  height: 72px;
+  height: 84px;
+}
+
+.footer .brand-text {
+  font-size: 1.45rem;
 }
 
 .jd-logo-mark {
@@ -102,14 +114,15 @@ body {
 
 .nav-links {
   display: flex;
-  gap: 24px;
+  gap: 18px;
 }
 
 .nav-links a {
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
+  white-space: nowrap;
   transition: color 0.2s;
 }
 
@@ -121,6 +134,7 @@ body {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .menu-toggle {
@@ -607,6 +621,7 @@ body {
   line-height: 1.3;
   margin: 0;
 }
+
 /* =========================================================
    01 • PROBLEM VS SOLUTION
 ========================================================= */
@@ -1550,34 +1565,11 @@ body {
 /* =========================================================
    RESPONSIVE
 ========================================================= */
-@media (max-width: 960px) {
-  .sector-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 900px) {
-  .sim-grid,
-  .compare-grid,
-  .why-grid,
-  .flip-grid,
-  .recognition-panel {
-    grid-template-columns: 1fr;
-  }
-
-  .recognition-panel {
-    padding: 24px 20px;
-  }
-
-  .partners-grid,
-  .steps-track {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
+@media (max-width: 980px) {
   .nav-links {
     display: none;
     position: absolute;
-    top: 72px;
+    top: 78px;
     left: 16px;
     right: 16px;
     background: #ffffff;
@@ -1597,9 +1589,36 @@ body {
   }
 }
 
+@media (max-width: 960px) {
+  .sector-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .sim-grid,
+  .compare-grid,
+  .why-grid,
+  .flip-grid,
+  .recognition-panel,
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recognition-panel {
+    padding: 24px 20px;
+  }
+
+  .partners-grid,
+  .steps-track {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 600px) {
   .partners-grid,
-  .sector-grid {
+  .sector-grid,
+  .about-pillars {
     grid-template-columns: 1fr;
   }
 
@@ -1609,17 +1628,5 @@ body {
 
   .wa-cta-meta span:nth-child(even) {
     display: none;
-  }
-}
-
-@media (max-width: 900px) {
-  .about-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 600px) {
-  .about-pillars {
-    grid-template-columns: 1fr;
   }
 }
