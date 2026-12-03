@@ -1,5 +1,4 @@
 // 1. Mobile Menu Toggle
-// 1. Mobile Menu Toggle
 const menuToggle = document.getElementById('menuToggle');
 const navLinks = document.getElementById('navLinks');
 
@@ -15,114 +14,179 @@ if (menuToggle && navLinks) {
   });
 }
 
-// 2. Hero Showcase Interactive Tabs (AI, Enterprise, Government)
-const frameTabs = document.querySelectorAll('.frame-tab');
-const showcaseContent = document.getElementById('showcaseContent');
+// 2. Hero Tech Grid & Ambient Floating Orbs
+const heroSection = document.querySelector('.hero');
+if (heroSection) {
+  const techGrid = document.createElement('div');
+  techGrid.className = 'hero-tech-grid';
 
-const views = {
-  ai: `
-    <div class="sim-grid">
-      <div class="sim-chat">
-        <div class="msg user">
-          Halo Jawara Data, apakah Custom AI Agent bisa terhubung ke WhatsApp resmi, SOP internal, sekaligus sistem CRM perusahaan kami?
-        </div>
-        <div class="msg ai">
-          Tentu! Melalui <strong>AI Automation &amp; Integration</strong>, agen AI kami mempelajari SOP dan katalog Anda untuk menjawab pelanggan 24/7 di WhatsApp &amp; Website, lalu menyinkronkan data prospek langsung ke CRM dan Executive Dashboard.
-        </div>
-        <div class="msg user">
-          Bagaimana jika ada negosiasi khusus atau kendala teknis lanjutan?
-        </div>
-        <div class="msg ai">
-          Fitur <strong>Smart Human Handover</strong> otomatis meneruskan percakapan ke staf admin/konsultan Anda lengkap dengan ringkasan konteks interaksi.
-        </div>
-      </div>
-      <div class="sim-metrics">
-        <div class="metric-box">
-          <small>Kecepatan Respon Pelanggan</small>
-          <strong>&lt; 2 Detik</strong>
-          <span class="trend up">↑ Aktif 24/7 tanpa antrean admin</span>
-        </div>
-        <div class="metric-box">
-          <small>Integrasi Sistem</small>
-          <strong>ERP • CRM • WA API</strong>
-          <span class="trend">Business Process Automation</span>
-        </div>
-        <div class="metric-box">
-          <small>Standar Implementasi</small>
-          <strong>Enterprise Grade</strong>
-          <span class="trend">Dedicated Knowledge Base</span>
-        </div>
-      </div>
-    </div>
-  `,
-  enterprise: `
-    <div class="sim-grid">
-      <div class="sim-chat">
-        <div class="msg user">
-          Sistem apa saja yang termasuk dalam Enterprise Digital Solutions Jawara Data?
-        </div>
-        <div class="msg ai">
-          Kami membangun ekosistem terpadu meliputi <strong>ERP, CRM, Business Process Automation, Enterprise Portal, Website, Mobile Application</strong>, dan <strong>Executive Dashboard</strong> yang disesuaikan dengan alur kerja perusahaan Anda.
-        </div>
-        <div class="msg ai">
-          Seluruh modul saling terhubung sehingga pimpinan dapat memantau penjualan, operasional, dan performa tim secara real-time.
-        </div>
-      </div>
-      <div class="sim-metrics">
-        <div class="metric-box">
-          <small>Cakupan Solusi Bisnis</small>
-          <strong>7 Modul Utama</strong>
-          <span class="trend up">↑ Terintegrasi dari hulu ke hilir</span>
-        </div>
-        <div class="metric-box">
-          <small>Platform Produk Bisnis</small>
-          <strong>DataUMKM &amp; Portal</strong>
-          <span class="trend">Custom Information System</span>
-        </div>
-      </div>
-    </div>
-  `,
-  gov: `
-    <div class="sim-grid">
-      <div class="sim-chat">
-        <div class="msg user">
-          Bagaimana dukungan Jawara Data untuk transformasi digital instansi pemerintah?
-        </div>
-        <div class="msg ai">
-          Melalui <strong>Government Digital Solutions</strong>, kami mengembangkan <strong>SPBE, Smart City, GovTech, Government Dashboard, Command Center</strong>, dan <strong>Public Service Portal</strong> untuk mempercepat pelayanan masyarakat.
-        </div>
-        <div class="msg ai">
-          Tersedia pula platform <strong>Jawara GovTech, Smart Village, dan Smart Tourism</strong> untuk mendukung digitalisasi daerah.
-        </div>
-      </div>
-      <div class="sim-metrics">
-        <div class="metric-box">
-          <small>Fokus Tata Kelola</small>
-          <strong>SPBE &amp; Smart City</strong>
-          <span class="trend up">↑ Command Center &amp; Public Portal</span>
-        </div>
-        <div class="metric-box">
-          <small>Produk Daerah</small>
-          <strong>Smart Village &amp; Tourism</strong>
-          <span class="trend">Terintegrasi Lintas Instansi</span>
-        </div>
-      </div>
-    </div>
-  `
-};
+  const orb1 = document.createElement('div');
+  orb1.className = 'hero-orb hero-orb-1';
 
-frameTabs.forEach((tab) => {
-  tab.addEventListener('click', () => {
-    frameTabs.forEach((t) => t.classList.remove('active'));
-    tab.classList.add('active');
-    const target = tab.getAttribute('data-view');
-    if (showcaseContent && views[target]) {
-      showcaseContent.innerHTML = views[target];
+  const orb2 = document.createElement('div');
+  orb2.className = 'hero-orb hero-orb-2';
+
+  heroSection.prepend(orb2);
+  heroSection.prepend(orb1);
+  heroSection.prepend(techGrid);
+}
+
+// 3. Scroll Progress Bar & Dynamic Navbar Shadow
+const progressBar = document.createElement('div');
+progressBar.className = 'scroll-progress';
+document.body.prepend(progressBar);
+
+const navbarWrap = document.querySelector('.navbar-wrap');
+
+window.addEventListener(
+  'scroll',
+  () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = `${progress}%`;
+
+    if (navbarWrap) {
+      navbarWrap.classList.toggle('scrolled', scrollTop > 30);
+    }
+  },
+  { passive: true }
+);
+
+// 4. Silky Staggered Scroll Reveal (1.1s + Auto-Cleanup untuk Hover Responsif)
+const revealSelectors = [
+  '.section-head',
+  '.bento-card',
+  '.pillar-item',
+  '.why-card',
+  '.flip-card',
+  '.framework-box',
+  '.step-node',
+  '.recognition-panel',
+  '.partner-card',
+  '.sector-card',
+  '.wa-cta-banner',
+  '.faq-item'
+];
+
+const revealElements = document.querySelectorAll(revealSelectors.join(', '));
+
+revealElements.forEach((el) => {
+  el.classList.add('reveal-item');
+  const parent = el.parentElement;
+  if (parent) {
+    const siblings = Array.from(parent.children).filter((child) =>
+      child.matches(revealSelectors.join(', '))
+    );
+    const index = siblings.indexOf(el);
+    if (index > 0) {
+      el.style.setProperty('--reveal-delay', `${Math.min(index * 160, 800)}ms`);
+    }
+  }
+});
+
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const target = entry.target;
+        target.classList.add('is-visible');
+        revealObserver.unobserve(target);
+
+        const delayMs = parseInt(
+          target.style.getPropertyValue('--reveal-delay') || '0',
+          10
+        );
+        setTimeout(() => {
+          target.classList.remove('reveal-item', 'is-visible');
+          target.style.removeProperty('--reveal-delay');
+        }, 1200 + delayMs);
+      }
+    });
+  },
+  { threshold: 0.14, rootMargin: '0px 0px -50px 0px' }
+);
+
+revealElements.forEach((el) => revealObserver.observe(el));
+
+// 5. Cursor Spotlight Glow on Cards
+const spotlightSelectors = [
+  '.bento-card',
+  '.why-card',
+  '.partner-card',
+  '.sector-card',
+  '.flip-front'
+];
+
+document.querySelectorAll(spotlightSelectors.join(', ')).forEach((card) => {
+  card.classList.add('spotlight-card');
+  card.addEventListener('mousemove', (e) => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  });
+});
+
+// 6. Magnetic Hover Effect on Primary Buttons
+document
+  .querySelectorAll('.btn-primary, .btn-wa-primary, .ai-trigger')
+  .forEach((btn) => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = (e.clientX - rect.left - rect.width / 2) * 0.16;
+      const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+      btn.style.transform = `translate(${x}px, ${y - 2}px) scale(1.02)`;
+    });
+
+    btn.addEventListener('mouseleave', () => {
+      btn.style.transform = '';
+    });
+  });
+
+// 7. Interactive 3D Flip Cards + Gentle Cursor Tilt (Fokus Layanan)
+document.querySelectorAll('.flip-card').forEach((card) => {
+  const inner = card.querySelector('.flip-inner');
+
+  card.addEventListener('click', () => {
+    card.classList.toggle('flipped');
+    if (inner) inner.style.transform = '';
+  });
+
+  card.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      card.classList.toggle('flipped');
+      if (inner) inner.style.transform = '';
+    }
+  });
+
+  card.addEventListener('mousemove', (e) => {
+    if (card.classList.contains('flipped') || !inner) return;
+    const rect = card.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    inner.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+  });
+
+  card.addEventListener('mouseleave', () => {
+    if (!card.classList.contains('flipped') && inner) {
+      inner.style.transform = '';
     }
   });
 });
 
-// 3. FAQ Accordion
+// 8. Slow & Deliberate Workflow Wave on 7-Step Framework (3.2s per step)
+const stepNodes = document.querySelectorAll('.step-node');
+if (stepNodes.length > 0) {
+  let currentStep = 0;
+  setInterval(() => {
+    stepNodes.forEach((node) => node.classList.remove('active-step'));
+    stepNodes[currentStep].classList.add('active-step');
+    currentStep = (currentStep + 1) % stepNodes.length;
+  }, 3200);
+}
+
+// 9. FAQ Accordion
 document.querySelectorAll('.faq-item').forEach((item) => {
   const btn = item.querySelector('.faq-btn');
   const icon = item.querySelector('.faq-plus');
@@ -143,21 +207,7 @@ document.querySelectorAll('.faq-item').forEach((item) => {
   }
 });
 
-// 4. Interactive 3D Flip Cards (Fokus Layanan)
-document.querySelectorAll('.flip-card').forEach((card) => {
-  card.addEventListener('click', () => {
-    card.classList.toggle('flipped');
-  });
-
-  card.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      card.classList.toggle('flipped');
-    }
-  });
-});
-
-// 5. Floating Widget Tanya Jawara AI
+// 10. Floating Widget Tanya Jawara AI (Typing Indicator 1.1 Detik)
 const aiTrigger = document.getElementById('aiTrigger');
 const aiClose = document.getElementById('aiClose');
 const aiBox = document.getElementById('aiBox');
@@ -189,8 +239,21 @@ document.querySelectorAll('.ai-chips button').forEach((btn) => {
 
     if (aiMessages) {
       aiMessages.innerHTML += `<div class="ai-msg user">${q}</div>`;
-      aiMessages.innerHTML += `<div class="ai-msg bot">${answer}</div>`;
+
+      const typingId = `typing-${Date.now()}`;
+      aiMessages.innerHTML += `
+        <div class="ai-msg bot" id="${typingId}">
+          <div class="typing-dots"><span></span><span></span><span></span></div>
+        </div>
+      `;
       aiMessages.scrollTop = aiMessages.scrollHeight;
+
+      setTimeout(() => {
+        const typingEl = document.getElementById(typingId);
+        if (typingEl) typingEl.remove();
+        aiMessages.innerHTML += `<div class="ai-msg bot">${answer}</div>`;
+        aiMessages.scrollTop = aiMessages.scrollHeight;
+      }, 1100);
     }
   });
 });
